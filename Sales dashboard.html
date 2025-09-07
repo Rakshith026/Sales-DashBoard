@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: white;
+    }
+
+    .dashboard {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: black;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(black);
+    }
+
+    .total-sales {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #10b981;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 250px;
+      padding-top: 10px;
+      border-left: 2px solid white;
+      border-bottom: 2px solid white;
+      position: relative;
+    }
+
+    .bar {
+      flex: 1;
+      background-color:lightgreen;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-radius: 5px 5px 0 0;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .bar:hover {
+      background-color:lightgreen;
+    }
+
+    .bar-label {
+      position: absolute;
+      top: -25px;
+      font-size: 0.9rem;
+      color: black;
+    }
+
+    .bar-month {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .transactions {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .transactions th, .transactions td {
+      padding: 14px;
+      border-bottom: 1px solid white;
+      text-align: left;
+    }
+
+    .transactions th {
+      background-color:white;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .bar-chart {
+        height: 200px;
+      }
+      .bar-label {
+        font-size: 0.75rem;
+      }
+      .bar-month {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1>Sales Dashboard</h1>
+
+    <div class="card">
+      <div>Total Sales</div>
+      <div class="total-sales" id="total-sales">$0</div>
+    </div>
+
+    <div class="card">
+      <div><strong>Monthly Sales</strong></div>
+      <div class="bar-chart" id="bar-chart"></div>
+      <div style="display: flex; justify-content: space-around;">
+        <div class="bar-month">Jan</div>
+        <div class="bar-month">Feb</div>
+        <div class="bar-month">Mar</div>
+        <div class="bar-month">Apr</div>
+        <div class="bar-month">May</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div><strong>Recent Transactions</strong></div>
+      <table class="transactions">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="transactions-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const salesData = [
+      { month: 'Jan', sales: 4000 },
+      { month: 'Feb', sales: 3000 },
+      { month: 'Mar', sales: 5000 },
+      { month: 'Apr', sales: 7000 },
+      { month: 'May', sales: 6000 },
+    ];
+
+    const transactions = [
+      { id: 1, customer: 'Raju', amount: '$1200', date: '2025-05-10' },
+      { id: 2, customer: 'Teju', amount: '$900', date: '2025-05-09' },
+      { id: 3, customer: 'Charan', amount: '$1500', date: '2025-05-08' },
+    ];
+
+    const total = salesData.reduce((sum, entry) => sum + entry.sales, 0);
+    document.getElementById('total-sales').textContent = `$${total.toLocaleString()}`;
+
+    const maxSale = Math.max(...salesData.map(s => s.sales));
+    const chart = document.getElementById('bar-chart');
+
+    salesData.forEach(entry => {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = `${(entry.sales / maxSale) * 100}%`;
+
+      const label = document.createElement('div');
+      label.className = 'bar-label';
+      label.textContent = `$${entry.sales}`;
+      bar.appendChild(label);
+
+      chart.appendChild(bar);
+    });
+
+    const tbody = document.getElementById('transactions-body');
+    transactions.forEach(txn => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${txn.id}</td>
+        <td>${txn.customer}</td>
+        <td>${txn.amount}</td>
+        <td>${txn.date}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+</body>
+</html>
+
